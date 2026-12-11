@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BelajarPas — Temukan Gaya Belajarmu dalam 2 Menit</title>
+<meta name="claude:search" content="Landing page berbahasa Indonesia untuk kuis gaya belajar BelajarPas, ditujukan bagi siswa SMA dan mahasiswa. Berisi judul utama, masalah, manfaat, cara kerja tiga langkah, tiga tipe gaya belajar, FAQ, dan tombol menuju kuis. Desain krem dan biru dengan tombol CTA lengket di HP.">
+<meta name="description" content="Kuis gratis 8 pertanyaan untuk siswa SMA dan mahasiswa. Ketahui gaya belajarmu (visual, auditori, kinestetik) plus tips belajar yang cocok.">
+<meta property="og:title" content="BelajarPas — Kuis Gaya Belajar Gratis">
+<meta property="og:description" content="8 pertanyaan, 2 menit, langsung dapat tips belajar yang pas buat kamu.">
+<!-- META PIXEL: aktifkan snippet resmi + ganti PIXEL_ID_DI_SINI saat go-live (lihat catatan di aplikasi kuis) -->
+<style>
+  :root{
+    --bg:#FFF8F0; --ink:#1F2340; --muted:#5B6078; --brand:#3B5BDB; --brand-dark:#2F4AC0;
+    --accent:#FFB020; --v:#3B5BDB; --a:#E8590C; --k:#2B8A3E; --line:#E9E3DA; --card:#fff;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,248,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none}
+  .logo i{width:34px;height:34px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-style:normal}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:700;
+    border-radius:12px;padding:14px 22px;min-height:48px;font-size:16px;transition:background .15s, transform .05s}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--brand);color:#fff;box-shadow:0 6px 18px rgba(59,91,219,.28)}
+  .btn-primary:hover{background:var(--brand-dark)}
+  .btn-sm{padding:10px 16px;min-height:40px;font-size:14px}
+  section{padding:72px 0}
+  .eyebrow{display:inline-block;font-size:13px;font-weight:700;color:var(--brand-dark);background:#E9EDFF;border-radius:999px;padding:6px 12px;margin-bottom:16px}
+  h1{font-size:46px;line-height:1.12;letter-spacing:-1px;margin:0 0 18px}
+  h1 em{font-style:normal;background:linear-gradient(transparent 62%, #FFD98A 62%)}
+  h2{font-size:32px;line-height:1.2;letter-spacing:-.5px;margin:0 0 12px}
+  .lead{font-size:19px;color:var(--muted);margin:0 0 28px;max-width:540px}
+  .sub{color:var(--muted);max-width:620px;margin:0 0 36px;font-size:17px}
+  /* hero */
+  .hero{padding:64px 0 72px}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  .trust{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:14px;color:var(--muted)}
+  .mock{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 50px rgba(31,35,64,.10);max-width:380px;margin-left:auto}
+  .mock .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+  .mock .bar{height:7px;border-radius:999px;background:#EEE8DF;overflow:hidden;margin-bottom:16px}
+  .mock .bar span{display:block;height:100%;width:37%;background:var(--accent)}
+  .mock h3{font-size:18px;margin:0 0 14px;line-height:1.3}
+  .mock .opt{border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;font-size:14px;margin-bottom:9px;display:flex;gap:10px}
+  .mock .opt b{flex:0 0 24px;height:24px;border-radius:7px;background:#F4F1EC;display:grid;place-items:center;font-size:12px;color:var(--muted)}
+  .mock .opt.on{border-color:var(--brand);background:#F4F6FF}
+  .mock .opt.on b{background:var(--brand);color:#fff}
+  /* masalah */
+  .problem{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .pain{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .pain div{background:var(--bg);border-radius:16px;padding:22px;border:1px solid var(--line)}
+  .pain .q{font-size:28px;line-height:1;margin-bottom:10px}
+  .pain p{margin:0;color:var(--ink);font-weight:600}
+  .bridge{margin-top:28px;font-size:18px;color:var(--muted);max-width:720px}
+  .bridge strong{color:var(--ink)}
+  /* manfaat */
+  .benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px}
+  .card .ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#FFF1D6;margin-bottom:14px}
+  .card h3{margin:0 0 8px;font-size:19px}
+  .card p{margin:0;color:var(--muted)}
+  /* cara kerja */
+  .how{background:#1F2340;color:#fff}
+  .how .sub{color:#B9BEDA}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+  .step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:26px}
+  .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--accent);color:#1F2340;font-weight:800;margin-bottom:14px}
+  .step h3{margin:0 0 6px;font-size:19px}
+  .step p{margin:0;color:#B9BEDA}
+  /* tipe */
+  .types{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .type{border-radius:18px;padding:24px;color:#fff}
+  .type h3{margin:0 0 6px;font-size:20px}
+  .type p{margin:0;opacity:.92}
+  .type.v{background:var(--v)} .type.a{background:var(--a)} .type.k{background:var(--k)}
+  /* faq */
+  .faq{max-width:760px}
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-weight:800;color:var(--brand)}
+  details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:var(--muted)}
+  /* cta akhir */
+  .final{text-align:center}
+  .final .box{background:var(--brand);color:#fff;border-radius:24px;padding:56px 24px}
+  .final h2{color:#fff}
+  .final p{color:#DCE2FF;margin:0 auto 26px;max-width:520px;font-size:18px}
+  .final .btn{background:#fff;color:var(--brand-dark);box-shadow:none}
+  footer{padding:28px 0 100px;font-size:13px;color:var(--muted);text-align:center}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+  /* sticky CTA khusus HP */
+  .sticky-cta{display:none}
+  @media (max-width:860px){
+    h1{font-size:34px} h2{font-size:26px} .lead{font-size:17px}
+    section{padding:52px 0} .hero{padding:36px 0 48px}
+    .hero .wrap{grid-template-columns:1fr;gap:32px}
+    .mock{margin:0 auto}
+    .pain,.benefits,.steps,.types{grid-template-columns:1fr}
+    .hero .btn-primary{width:100%}
+    nav .btn{display:none}
+    .sticky-cta{display:block;position:fixed;left:0;right:0;bottom:0;z-index:30;padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+      background:rgba(255,255,255,.96);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+    .sticky-cta.show{transform:none}
+    .sticky-cta .btn{width:100%}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><i>B</i>BelajarPas</a>
+    <a href="#" class="btn btn-primary btn-sm js-cta" data-cta="nav">Mulai Kuis Gratis</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Untuk siswa SMA &amp; mahasiswa</span>
+      <h1>Belajar lama tapi cepat lupa? Mungkin caramu <em>belum pas</em>.</h1>
+      <p class="lead">Jawab 8 pertanyaan singkat, lalu ketahui gaya belajarmu (visual, auditori, atau kinestetik) plus tips belajar yang cocok untukmu.</p>
+      <a href="#" class="btn btn-primary js-cta" data-cta="hero">Mulai Kuis Gratis →</a>
+      <div class="trust"><span>⏱ ± 2 menit</span><span>✓ Gratis</span><span>✓ Tanpa daftar akun</span></div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="meta"><span>Pertanyaan 3 dari 8</span><span>37%</span></div>
+      <div class="bar"><span></span></div>
+      <h3>Menjelang ujian, cara belajar favoritmu adalah…</h3>
+      <div class="opt on"><b>A</b>Membuat mind map atau ringkasan berwarna</div>
+      <div class="opt"><b>B</b>Diskusi atau menjelaskan materi ke teman</div>
+      <div class="opt"><b>C</b>Mengerjakan banyak latihan soal</div>
+    </div>
+  </div>
+</header>
+
+<!-- MASALAH -->
+<section class="problem">
+  <div class="wrap">
+    <h2>Pernah merasa begini?</h2>
+    <p class="sub">Banyak pelajar sudah berusaha keras, tapi hasilnya belum sebanding.</p>
+    <div class="pain">
+      <div><div class="q">😩</div><p>Sudah baca catatan berkali-kali, tapi pas ujian tetap blank.</p></div>
+      <div><div class="q">😴</div><p>Ikut cara belajar teman yang juara kelas, malah cepat bosan.</p></div>
+      <div><div class="q">🤯</div><p>Bingung harus mulai dari mana saat materi menumpuk.</p></div>
+    </div>
+    <p class="bridge">Masalahnya sering bukan karena kamu kurang pintar. <strong>Setiap orang punya cara menyerap informasi yang berbeda.</strong> Kalau caramu cocok, belajar jadi lebih ringan dan lebih nempel.</p>
+  </div>
+</section>
+
+<!-- MANFAAT -->
+<section>
+  <div class="wrap">
+    <h2>Apa yang kamu dapat</h2>
+    <p class="sub">Bukan sekadar label. Kamu pulang membawa cara belajar yang bisa langsung dicoba malam ini.</p>
+    <div class="benefits">
+      <div class="card"><div class="ic">🎯</div><h3>Kenali gaya belajarmu</h3><p>Tahu apakah kamu lebih mudah paham lewat melihat, mendengar, atau mempraktikkan.</p></div>
+      <div class="card"><div class="ic">💡</div><h3>Tips yang langsung bisa dipakai</h3><p>Dapat beberapa tips praktis sesuai hasilmu, dari cara mencatat sampai cara menghafal.</p></div>
+      <div class="card"><div class="ic">⚡</div><h3>Cepat dan gratis</h3><p>Cuma 8 pertanyaan, sekitar 2 menit, tanpa perlu membuat akun.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section class="how" id="cara-kerja">
+  <div class="wrap">
+    <h2>Cara kerjanya</h2>
+    <p class="sub">Tiga langkah, selesai sebelum minumanmu dingin.</p>
+    <div class="steps">
+      <div class="step"><h3>Jawab 8 pertanyaan</h3><p>Pertanyaan ringan tentang kebiasaanmu sehari-hari. Tidak ada jawaban benar atau salah.</p></div>
+      <div class="step"><h3>Isi nama &amp; email</h3><p>Supaya hasilnya bisa kami sapa dengan namamu.</p></div>
+      <div class="step"><h3>Lihat hasil &amp; tips</h3><p>Langsung tampil gaya belajar utamamu, persentase tiap gaya, dan tips belajarnya.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPE -->
+<section>
+  <div class="wrap">
+    <h2>Kamu yang mana?</h2>
+    <p class="sub">Tiga gaya belajar yang akan kamu temukan di hasil kuis.</p>
+    <div class="types">
+      <div class="type v"><h3>👀 Visual</h3><p>Paling mudah paham lewat gambar, warna, diagram, dan video.</p></div>
+      <div class="type a"><h3>🎧 Auditori</h3><p>Paling mudah paham lewat penjelasan lisan, diskusi, dan suara.</p></div>
+      <div class="type k"><h3>🖐️ Kinestetik</h3><p>Paling mudah paham lewat praktik langsung dan gerakan.</p></div>
+    </div>
+    <p style="margin-top:28px"><a href="#" class="btn btn-primary js-cta" data-cta="types">Cari tahu tipeku →</a></p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding-top:0">
+  <div class="wrap faq">
+    <h2>Pertanyaan yang sering muncul</h2>
+    <details><summary>Apakah kuis ini benar-benar gratis?</summary><p>Ya, gratis dan tanpa perlu membuat akun.</p></details>
+    <details><summary>Berapa lama mengerjakannya?</summary><p>Sekitar 2 menit untuk 8 pertanyaan.</p></details>
+    <details><summary>Kenapa harus isi nama dan email?</summary><p>Agar hasil bisa ditampilkan dengan namamu. Di versi demo ini data tidak dikirim atau disimpan ke mana pun.</p></details>
+    <details><summary>Apakah hasilnya pasti akurat?</summary><p>Hasil kuis adalah gambaran kecenderungan, bukan tes psikologi. Gunakan sebagai titik awal untuk mencoba cara belajar baru.</p></details>
+  </div>
+</section>
+
+<!-- CTA AKHIR -->
+<section class="final" style="padding-top:0">
+  <div class="wrap">
+    <div class="box">
+      <h2>Siap belajar dengan cara yang pas?</h2>
+      <p>2 menit sekarang bisa menghemat banyak jam belajar yang sia-sia.</p>
+      <a href="#" class="btn js-cta" data-cta="final">Mulai Kuis Gratis →</a>
+    </div>
+  </div>
+</section>
+
+<footer>BelajarPas adalah produk fiktif untuk tugas praktik AI Product &amp; Web Developer. Hasil kuis bersifat gambaran, bukan tes psikologi.</footer>
+
+<div class="sticky-cta" id="sticky"><a href="#" class="btn btn-primary js-cta" data-cta="sticky_mobile">Mulai Kuis Gratis →</a></div>
+
+<script>
+(function(){
+  "use strict";
+  // Alamat aplikasi kuis (3A). Ganti kalau kuis dipindah ke domain lain.
+  var QUIZ_URL = "kuis/index.html";
+
+  // 1) Teruskan UTM dari URL landing page ke tautan kuis, supaya sumber pengunjung tidak hilang.
+  var params = new URLSearchParams(location.search), keep = new URLSearchParams();
+  ["utm_source","utm_medium","utm_campaign","utm_content","utm_term","fbclid"].forEach(function(k){
+    if(params.get(k)) keep.set(k, params.get(k));
+  });
+
+  // 2) Meta Pixel (stub di demo; di produksi pakai snippet resmi)
+  if(typeof window.fbq !== "function"){ window.fbq = function(){ console.log("[fbq]", Array.prototype.slice.call(arguments)); }; }
+  var utmObj = Object.fromEntries(keep.entries());
+  fbq("track","PageView", utmObj);
+
+  document.querySelectorAll(".js-cta").forEach(function(a){
+    var u = new URL(QUIZ_URL, location.href);
+    keep.forEach(function(v,k){ u.searchParams.set(k, v); });
+    // utm_content default = posisi tombol, supaya ketahuan tombol mana yang paling banyak diklik
+    if(!u.searchParams.get("utm_content")) u.searchParams.set("utm_content", "lp_" + a.dataset.cta);
+    a.href = u.toString();
+    a.addEventListener("click", function(){
+      fbq("trackCustom","ClickCTA", Object.assign({position:a.dataset.cta}, utmObj));
+    });
+  });
+
+  // 3) Sticky CTA di HP muncul setelah tombol hero lewat dari layar
+  var hero = document.querySelector(".hero .js-cta"), sticky = document.getElementById("sticky");
+  if("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){ sticky.classList.toggle("show", !es[0].isIntersecting && es[0].boundingClientRect.top < 0); })
+      .observe(hero);
+  }
+})();
+</script>
+</body>
+</html>
